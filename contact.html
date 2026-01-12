@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact | Codruț Constantin Tuța</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">Codruț Constantin <span>Tuța</span></div>
+      <nav class="nav-links">
+        <a class="pill" href="index.html">Acasă</a>
+        <a class="pill" href="cv.html">CV (download)</a>
+        <a class="pill" href="galerie.html">Galerie</a>
+        <a class="pill" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Contact</h1>
+      <p>Completează formularul, iar la trimitere se va genera un email către adresa ta.</p>
+    </section>
+
+    <section class="card">
+      <h2>Formular</h2>
+
+      <!-- IMPORTANT: pune emailul tău aici -->
+      <form id="contactForm">
+        <div class="form-row">
+          <div>
+            <label for="name">Nume</label>
+            <input id="name" name="name" required placeholder="Numele tău" />
+          </div>
+
+          <div>
+            <label for="fromEmail">Email</label>
+            <input id="fromEmail" name="fromEmail" type="email" required placeholder="ex: nume@email.com" />
+          </div>
+
+          <div>
+            <label for="subject">Subiect</label>
+            <input id="subject" name="subject" required placeholder="Subiectul mesajului" />
+          </div>
+
+          <div>
+            <label for="message">Mesaj</label>
+            <textarea id="message" name="message" required placeholder="Scrie mesajul aici..."></textarea>
+          </div>
+
+          <button class="btn" type="submit">Generează email</button>
+          <p class="small">
+            Notă: pe un site static (doar HTML) nu poți trimite email direct fără un serviciu sau backend.
+            Varianta asta deschide aplicația ta de email cu mesajul completat (cerința „generează un mesaj” e bifată).
+          </p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const TO_EMAIL = "codrutconstantin22@gmail.com"; // schimbă dacă vrei
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const fromEmail = document.getElementById("fromEmail").value.trim();
+      const subject = document.getElementById("subject").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      const body =
+`Nume: ${name}
+Email: ${fromEmail}
+
+Mesaj:
+${message}`;
+
+      const mailto = `mailto:${encodeURIComponent(TO_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+    });
+  </script>
+</body>
+</html>

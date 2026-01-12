@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Site personal | Codruț Constantin Tuța</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">Codruț Constantin <span>Tuța</span></div>
+      <nav class="nav-links">
+        <!-- 4 link-uri interne (către pagini din site) -->
+        <a class="pill" href="index.html">Acasă</a>
+        <a class="pill" href="cv.html">CV (download)</a>
+        <a class="pill" href="galerie.html">Galerie</a>
+        <a class="pill" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Website personal</h1>
+      <p>
+        Nume autor: <strong>Codruț Constantin Tuța</strong>.
+        Acest site a fost realizat pentru un proiect universitar și include o galerie cu surse,
+        link-uri interne/externe, CV descărcabil și formular de contact.
+      </p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Despre mine (scurt)</h2>
+        <p>
+          Absolvent de profil Matematică-Informatică, orientat spre organizare, analiză de date și lucru cu instrumente digitale
+          (Word, Excel, PowerPoint, Access). Îmi place să lucrez structurat și să respect termenele.
+        </p>
+        <a class="btn" href="cv.html">Vezi CV-ul și descarcă PDF</a>
+      </article>
+
+      <aside class="card">
+        <h2>Link-uri externe (4)</h2>
+        <ul>
+          <li><a href="https://europa.eu/europass/ro/create-europass-cv" target="_blank" rel="noopener">Europass (creare CV)</a></li>
+          <li><a href="https://ase.ro/" target="_blank" rel="noopener">ASE (site oficial)</a></li>
+          <li><a href="https://developer.mozilla.org/" target="_blank" rel="noopener">MDN Web Docs</a></li>
+          <li><a href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a></li>
+        </ul>
+        <p class="small">Acestea sunt link-uri externe, deschise în tab nou.</p>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      © <span id="year"></span> Codruț Constantin Tuța | Proiect website
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
